@@ -659,24 +659,29 @@ export default function App() {
   // Export to CSV
   const handleExportCsv = () => {
     if (registeredPlayers.length === 0) return;
-    const headers = ['Player ID', 'Name', 'Phone', 'Gender', 'Age', 'Flat No', 'Email', 'Role', 'Batting', 'Bowling', 'Experience', 'Previous Team', 'Payment Status', 'Transaction ID', 'Registered At'];
-    const rows = registeredPlayers.map((p) => [
-      p.id,
-      `"${p.name.replace(/"/g, '""')}"`,
-      p.mobile_number || '-',
-      p.gender || '-',
-      p.age || '-',
-      p.flat_no || '-',
-      p.email || '-',
-      p.role,
-      p.batting_style || '-',
-      p.bowling_style || '-',
-      `"${formatExperienceLabel(p.experience)}"`,
-      `"${(p.previous_team || '-').replace(/"/g, '""')}"`,
-      p.payment_status || 'pending',
-      p.transaction_id || '-',
-      p.created_at || '-',
-    ]);
+    const headers = ['Player ID', 'Name', 'Phone', 'Gender', 'Age', 'Flat No', 'Email', 'Role', 'Batting', 'Bowling', 'Player Status', 'Experience', 'Previous Team', 'Profile Photo Link', 'Payment Status', 'Transaction ID', 'Registered At'];
+    const rows = registeredPlayers.map((p) => {
+      const playerStatus = p.experience === 'new_player' || p.experience === 'new' ? 'New Player' : 'Old Player';
+      return [
+        p.id,
+        `"${p.name.replace(/"/g, '""')}"`,
+        p.mobile_number || '-',
+        p.gender || '-',
+        p.age || '-',
+        p.flat_no || '-',
+        p.email || '-',
+        p.role,
+        p.batting_style || '-',
+        p.bowling_style || '-',
+        playerStatus,
+        `"${formatExperienceLabel(p.experience)}"`,
+        `"${(p.previous_team || '-').replace(/"/g, '""')}"`,
+        p.photo_url || '-',
+        p.payment_status || 'pending',
+        p.transaction_id || '-',
+        p.created_at || '-',
+      ];
+    });
     const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
