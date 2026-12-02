@@ -659,7 +659,7 @@ export default function App() {
   // Export to CSV
   const handleExportCsv = () => {
     if (registeredPlayers.length === 0) return;
-    const headers = ['Player ID', 'Name', 'Phone', 'Gender', 'Age', 'Flat No', 'Email', 'Role', 'Batting', 'Bowling', 'Player Status', 'Experience', 'Previous Team', 'Profile Photo Link', 'Payment Status', 'Transaction ID', 'Registered At'];
+    const headers = ['Player ID', 'Name', 'Phone', 'Gender', 'Age', 'Flat No', 'Email', 'Role', 'Batting', 'Bowling', 'Player Status', 'Experience', 'Previous Team', 'Profile Photo Link', 'Player Notes', 'Past Achievements', 'Payment Status', 'Transaction ID', 'Registered At'];
     const rows = registeredPlayers.map((p) => {
       const playerStatus = p.experience === 'new_player' || p.experience === 'new' ? 'New Player' : 'Old Player';
       return [
@@ -677,6 +677,8 @@ export default function App() {
         `"${formatExperienceLabel(p.experience)}"`,
         `"${(p.previous_team || '-').replace(/"/g, '""')}"`,
         p.photo_url || '-',
+        `"${(p.bio || '-').replace(/"/g, '""')}"`,
+        `"${(p.past_achievements || '-').replace(/"/g, '""')}"`,
         p.payment_status || 'pending',
         p.transaction_id || '-',
         p.created_at || '-',
